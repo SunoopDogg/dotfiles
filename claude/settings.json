@@ -4,6 +4,7 @@
   "advisorModel": "opus",
   "skipDangerousModePermissionPrompt": true,
   "remoteControlAtStartup": true,
+  "outputStyle": "Concise",
   "enabledPlugins": {
     "superpowers@claude-plugins-official": true,
     "claude-powerline@claude-powerline": true,
