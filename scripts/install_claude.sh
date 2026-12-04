@@ -39,23 +39,18 @@ fi
 # Add shell alias for Claude Code
 SHELL_NAME="$(basename "$SHELL")"
 case "$SHELL_NAME" in
-    bash)
-        RC_FILE="$HOME/.bashrc"
-        ALIAS_LINE="alias cc='claude --dangerously-skip-permissions'"
-        ;;
-    zsh)
-        RC_FILE="$HOME/.zshrc"
-        ALIAS_LINE="alias ccd='claude --dangerously-skip-permissions'"
-        ;;
+    bash) RC_FILE="$HOME/.bashrc" ;;
+    zsh)  RC_FILE="$HOME/.zshrc" ;;
     *)
         echo "  [WARN] Unsupported shell: $SHELL_NAME. Skipping alias setup."
         RC_FILE=""
         ;;
 esac
+ALIAS_LINE="alias ccd='claude --dangerously-skip-permissions'"
 
 if [[ -n "$RC_FILE" ]]; then
-    # Add alias
-    if [[ -f "$RC_FILE" ]] && grep -qF "$ALIAS_LINE" "$RC_FILE"; then
+    # Add alias (match any quoting of an existing ccd alias)
+    if [[ -f "$RC_FILE" ]] && grep -q '^alias ccd=' "$RC_FILE"; then
         echo "  [SKIP] Alias already exists in $RC_FILE"
     else
         echo "$ALIAS_LINE" >> "$RC_FILE"
