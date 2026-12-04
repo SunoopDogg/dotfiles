@@ -1,21 +1,26 @@
 {
-  "model": "opus[1m]",
-  "effortLevel": "high",
-  "advisorModel": "fable",
-  "skipDangerousModePermissionPrompt": true,
-  "remoteControlAtStartup": true,
-  "outputStyle": "Concise",
-  "agentPushNotifEnabled": true,
-  "inputNeededNotifEnabled": true,
-  "taskCompleteNotifEnabled": true,
-  "syncClaudeAiPlugins": false,
-  "syncClaudeAiSkills": true,
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "permissions": {
+    "allow": [
+      "mcp__codegraph__*"
+    ]
+  },
+  "model": "opus",
+  "statusLine": {
+    "type": "command",
+    "command": "npx -y @owloops/claude-powerline@latest"
+  },
   "enabledPlugins": {
-    "superpowers@claude-plugins-official": true,
-    "frontend-design@claude-plugins-official": true,
     "claude-powerline@claude-powerline": true,
     "andrej-karpathy-skills@karpathy-skills": true,
-    "ponytail@ponytail": true
+    "ponytail@ponytail": true,
+    "mattpocock-skills@claude-plugins-official": true,
+    "cc-plugin-you-should-know@builtin": true,
+    "cc-plugin-agents-md@builtin": true
   },
   "extraKnownMarketplaces": {
     "claude-powerline": {
@@ -36,5 +41,14 @@
         "repo": "DietrichGebert/ponytail"
       }
     }
-  }
+  },
+  "outputStyle": "Concise",
+  "autoCompactWindow": 1000000,
+  "tui": "fullscreen",
+  "skipDangerousModePermissionPrompt": true,
+  "theme": "dark",
+  "remoteControlAtStartup": true,
+  "inputNeededNotifEnabled": true,
+  "agentPushNotifEnabled": true,
+  "taskCompleteNotifEnabled": true
 }
