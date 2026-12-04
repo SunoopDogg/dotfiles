@@ -17,10 +17,6 @@ check_commands() {
 install_file() {
     local src="$1"
     local dest="$2"
-    if [[ ! -f "$src" ]]; then
-        echo "  [ERROR] Source file not found: $src"
-        return 1
-    fi
     if cmp -s "$src" "$dest"; then
         echo "  [SKIP] $dest is up to date"
         return 0
