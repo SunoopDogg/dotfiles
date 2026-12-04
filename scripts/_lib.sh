@@ -21,6 +21,10 @@ install_file() {
         echo "  [ERROR] Source file not found: $src"
         return 1
     fi
+    if cmp -s "$src" "$dest"; then
+        echo "  [SKIP] $dest is up to date"
+        return 0
+    fi
     if [[ -f "$dest" ]]; then
         local backup="${dest}.bak.$(date +%Y%m%d%H%M%S)"
         echo "  [BACKUP] $dest -> $backup"
