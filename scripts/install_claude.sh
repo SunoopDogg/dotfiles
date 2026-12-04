@@ -11,11 +11,6 @@ check_commands jq || exit 1
 SRC="$DOTFILES_DIR/claude/settings.json"
 DEST="$HOME/.claude/settings.json"
 
-if [[ ! -f "$SRC" ]]; then
-    echo "  [ERROR] Source file not found: $SRC"
-    exit 1
-fi
-
 mkdir -p "$HOME/.claude"
 
 if [[ -f "$DEST" ]]; then
@@ -36,37 +31,23 @@ else
     echo "  [COPY] $SRC -> $DEST"
 fi
 
-# Add shell alias for Claude Code
-SHELL_NAME="$(basename "$SHELL")"
-case "$SHELL_NAME" in
+# Add shell alias and env vars for Claude Code
+case "$(basename "$SHELL")" in
     bash) RC_FILE="$HOME/.bashrc" ;;
     zsh)  RC_FILE="$HOME/.zshrc" ;;
-    *)
-        echo "  [WARN] Unsupported shell: $SHELL_NAME. Skipping alias setup."
-        RC_FILE=""
-        ;;
+    *)    RC_FILE=""; echo "  [WARN] Unsupported shell: $SHELL. Skipping rc setup." ;;
 esac
-ALIAS_LINE="alias ccd='claude --dangerously-skip-permissions'"
 
 if [[ -n "$RC_FILE" ]]; then
-    # Add alias (match any quoting of an existing ccd alias)
-    if [[ -f "$RC_FILE" ]] && grep -q '^alias ccd=' "$RC_FILE"; then
-        echo "  [SKIP] Alias already exists in $RC_FILE"
-    else
-        echo "$ALIAS_LINE" >> "$RC_FILE"
-        echo "  [ADD] $ALIAS_LINE -> $RC_FILE"
-    fi
-
-    # Add environment variables
-    EXPORTS=(
-        "export CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1"
-    )
-    for EXPORT_LINE in "${EXPORTS[@]}"; do
-        if [[ -f "$RC_FILE" ]] && grep -qF "$EXPORT_LINE" "$RC_FILE"; then
-            echo "  [SKIP] Already exists in $RC_FILE: $EXPORT_LINE"
+    for LINE in \
+        "alias ccd='claude --dangerously-skip-permissions'" \
+        "export CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1"; do
+        # Match on the name only, so an existing line with other quoting counts.
+        if [[ -f "$RC_FILE" ]] && grep -q "^${LINE%%=*}=" "$RC_FILE"; then
+            echo "  [SKIP] Already in $RC_FILE: ${LINE%%=*}"
         else
-            echo "$EXPORT_LINE" >> "$RC_FILE"
-            echo "  [ADD] $EXPORT_LINE -> $RC_FILE"
+            echo "$LINE" >> "$RC_FILE"
+            echo "  [ADD] $LINE -> $RC_FILE"
         fi
     done
 fi
