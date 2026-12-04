@@ -65,7 +65,6 @@ if [[ -n "$RC_FILE" ]]; then
     # Add environment variables
     EXPORTS=(
         "export CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1"
-        "export CLAUDE_CODE_NO_FLICKER=1"
     )
     for EXPORT_LINE in "${EXPORTS[@]}"; do
         if [[ -f "$RC_FILE" ]] && grep -qF "$EXPORT_LINE" "$RC_FILE"; then
