@@ -25,7 +25,6 @@
   "taskCompleteNotifEnabled": true,
   "enabledPlugins": {
     "andrej-karpathy-skills@karpathy-skills": true,
-    "cc-plugin-agents-md@builtin": true,
     "cc-plugin-you-should-know@builtin": true,
     "claude-powerline@claude-powerline": true,
     "mattpocock-skills@claude-plugins-official": true,
